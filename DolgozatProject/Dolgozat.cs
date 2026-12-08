@@ -24,12 +24,9 @@ namespace DolgozatProject
 
         public bool MindenkiMegirta()
         {
-            if (pontok.Count < 1)
-            {
-                throw new NotImplementedException("Nincs tanuló");
-            }
+            CountChecker();
 
-            foreach (var i in pontok)
+            foreach (var i in Pontok)
             {
                 if (i == -1)
                 {
@@ -41,6 +38,8 @@ namespace DolgozatProject
 
         public int Bukas()
         {
+            CountChecker();
+
             int TempCounter = 0;
 
             foreach (var i in Pontok)
@@ -55,6 +54,8 @@ namespace DolgozatProject
 
         public int Elegseges()
         {
+            CountChecker();
+
             int TempCounter = 0;
 
             foreach (var i in Pontok)
@@ -69,6 +70,8 @@ namespace DolgozatProject
 
         public int Kozepes()
         {
+            CountChecker();
+
             int TempCounter = 0;
 
             foreach (var i in Pontok)
@@ -83,6 +86,8 @@ namespace DolgozatProject
 
         public int Jo()
         {
+            CountChecker();
+
             int TempCounter = 0;
 
             foreach (var i in Pontok)
@@ -97,6 +102,8 @@ namespace DolgozatProject
 
         public int Jeles()
         {
+            CountChecker();
+
             int TempCounter = 0;
 
             foreach (var i in Pontok)
@@ -111,6 +118,8 @@ namespace DolgozatProject
 
         public bool Gyanus(int kivalok)
         {
+            CountChecker();
+
             if (kivalok < 0)
             {
                 throw new ArgumentException("Helytelen kiválók száma!");
@@ -136,6 +145,8 @@ namespace DolgozatProject
 
         public bool Ervenytelen()
         {
+            CountChecker();
+
             int ossz = 0;
             int tempNemIrt = 0;
 
@@ -154,6 +165,14 @@ namespace DolgozatProject
             }
 
             return false;
+        }
+
+        public void CountChecker()
+        {
+            if (Pontok.Count < 1)
+            {
+                throw new ArgumentException("Nincsen Tanuló!");
+            }
         }
     }
 }
