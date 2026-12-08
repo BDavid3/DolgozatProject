@@ -114,5 +114,26 @@ namespace DolgozatProject.Tests
             Assert.That(() => dolgozat.Gyanus(-1), Throws.TypeOf<ArgumentException>());
         }
 
+        [Test]
+        public void ErvenytelenMertFele()
+        {
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(50);
+            dolgozat.PontFelvesz(70);
+
+            Assert.That(dolgozat.Ervenytelen, Is.True);
+        }
+
+        [Test]
+        public void NemErvenytelenDoga()
+        {
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(50);
+            dolgozat.PontFelvesz(70);
+            dolgozat.PontFelvesz(90);
+
+            Assert.That(dolgozat.Ervenytelen, Is.False);
+        }
     }
 }

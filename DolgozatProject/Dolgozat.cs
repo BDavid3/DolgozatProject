@@ -136,7 +136,24 @@ namespace DolgozatProject
 
         public bool Ervenytelen()
         {
-            
+            int ossz = 0;
+            int tempNemIrt = 0;
+
+            foreach (var i in Pontok)
+            {
+                ossz++;
+                if (i == -1)
+                {
+                    tempNemIrt++;
+                }
+            }
+
+            if (tempNemIrt >= ossz / 2)
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }
