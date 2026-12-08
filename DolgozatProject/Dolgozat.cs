@@ -1,0 +1,142 @@
+﻿using Microsoft.Testing.Platform.Extensions.Messages;
+
+namespace DolgozatProject
+{
+    public class Dolgozat
+    {
+        internal List<int> pontok;
+
+        public Dolgozat()
+        {
+            pontok = new List<int>();
+        }
+
+        public List<int> Pontok { get => pontok; }
+
+        public void PontFelvesz(int x)
+        {
+            if (x < -1 || x > 100)
+            {
+                throw new ArgumentException("Nem megfelelő pontfelvétel!");
+            }
+            pontok.Add(x);
+        }
+
+        public bool MindenkiMegirta()
+        {
+            if (pontok.Count < 1)
+            {
+                throw new NotImplementedException("Nincs tanuló");
+            }
+
+            foreach (var i in pontok)
+            {
+                if (i == -1)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public int Bukas()
+        {
+            int TempCounter = 0;
+
+            foreach (var i in Pontok)
+            {
+                if (i < 50 && i > -1)
+                {
+                    TempCounter++;
+                }
+            }
+            return TempCounter;
+        }
+
+        public int Elegseges()
+        {
+            int TempCounter = 0;
+
+            foreach (var i in Pontok)
+            {
+                if (i >= 50 && i <= 60)
+                {
+                    TempCounter++;
+                }
+            }
+            return TempCounter;
+        }
+
+        public int Kozepes()
+        {
+            int TempCounter = 0;
+
+            foreach (var i in Pontok)
+            {
+                if (i >= 61 && i <= 70)
+                {
+                    TempCounter++;
+                }
+            }
+            return TempCounter;
+        }
+
+        public int Jo()
+        {
+            int TempCounter = 0;
+
+            foreach (var i in Pontok)
+            {
+                if (i >= 71 && i <= 80)
+                {
+                    TempCounter++;
+                }
+            }
+            return TempCounter;
+        }
+
+        public int Jeles()
+        {
+            int TempCounter = 0;
+
+            foreach (var i in Pontok)
+            {
+                if (i > 81)
+                {
+                    TempCounter++;
+                }
+            }
+            return TempCounter;
+        }
+
+        public bool Gyanus(int kivalok)
+        {
+            if (kivalok < 0)
+            {
+                throw new ArgumentException("Helytelen kiválók száma!");
+            }
+
+            int TempJelesCounter = kivalok;
+
+            foreach (var i in Pontok)
+            {
+                if (i <= 100 && i > 81)
+                {
+                    TempJelesCounter++;
+                }
+            }
+
+            if (kivalok != 0 && TempJelesCounter != kivalok)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool Ervenytelen()
+        {
+            
+        }
+    }
+}
